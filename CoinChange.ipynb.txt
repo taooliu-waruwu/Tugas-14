@@ -1,0 +1,65 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MtPMblJosw1P",
+        "outputId": "67116e51-6296-4057-e7e4-80429a6f1256"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "100\n",
+            "100\n",
+            "1\n"
+          ]
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © AppMillers. All rights reserved.\n",
+        "\n",
+        "# Coin Change Problem  in Python\n",
+        "\n",
+        "\n",
+        "def coinChange(totalNumber, coins):\n",
+        "    N = totalNumber\n",
+        "    coins.sort()\n",
+        "    index = len(coins)-1\n",
+        "    while True:\n",
+        "        coinValue = coins[index]\n",
+        "        if N >= coinValue:\n",
+        "            print(coinValue)\n",
+        "            N = N - coinValue\n",
+        "        if N < coinValue:\n",
+        "            index -= 1\n",
+        "\n",
+        "        if N == 0:\n",
+        "            break\n",
+        "\n",
+        "coins = [1,2,5,20,50,100]\n",
+        "coinChange(201, coins)"
+      ]
+    }
+  ]
+}

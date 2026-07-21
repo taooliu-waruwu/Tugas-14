@@ -1,0 +1,57 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 9,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MtPMblJosw1P",
+        "outputId": "5225f953-1012-4348-8e56-09eab9e4e2da"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "6\n"
+          ]
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © AppMillers. All rights reserved.\n",
+        "\n",
+        "# Number Factor Problem  in Python\n",
+        "\n",
+        "def numberFactor(n):\n",
+        "    if n in (0,1,2):\n",
+        "        return 1\n",
+        "    elif n == 3:\n",
+        "        return 2\n",
+        "    else:\n",
+        "        subP1 = numberFactor(n-1)\n",
+        "        subP2 = numberFactor(n-3)\n",
+        "        subP3 = numberFactor(n-4)\n",
+        "        return subP1+subP2+subP3\n",
+        "\n",
+        "print(numberFactor(5))"
+      ]
+    }
+  ]
+}

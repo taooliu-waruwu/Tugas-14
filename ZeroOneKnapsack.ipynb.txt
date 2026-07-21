@@ -1,0 +1,68 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 11,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MtPMblJosw1P",
+        "outputId": "b770ccfb-1de7-4d38-fd92-d0dfc8bf30ef"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "98\n"
+          ]
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © AppMillers. All rights reserved.\n",
+        "\n",
+        "# Zero One Knapsack in Python\n",
+        "\n",
+        "class Item:\n",
+        "    def __init__(self, profit, weight):\n",
+        "        self.profit = profit\n",
+        "        self.weight = weight\n",
+        "\n",
+        "def zoKnapsack(items, capacity, currentIndex):\n",
+        "    if capacity <=0 or currentIndex < 0 or currentIndex >= len(items):\n",
+        "        return 0\n",
+        "    elif items[currentIndex].weight <= capacity:\n",
+        "        profit1 = items[currentIndex].profit + zoKnapsack(items, capacity-items[currentIndex].weight, currentIndex+1)\n",
+        "        profit2 = zoKnapsack(items, capacity, currentIndex+1)\n",
+        "        return max(profit1, profit2)\n",
+        "    else:\n",
+        "        return 0\n",
+        "\n",
+        "mango = Item(31, 3)\n",
+        "apple = Item(26, 1)\n",
+        "orange = Item(17, 2)\n",
+        "banana = Item(72, 5)\n",
+        "\n",
+        "items = [mango, apple, orange, banana]\n",
+        "\n",
+        "print(zoKnapsack(items, 7, 0))"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 5,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MtPMblJosw1P",
+        "outputId": "f428cb76-43f8-47d6-e00a-401a4b1e9f3f"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "41\n"
+          ]
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © AppMillers. All rights reserved.\n",
+        "\n",
+        "# House Robber Problem  in Python\n",
+        "\n",
+        "def houseRobber(houses, currentIndex):\n",
+        "    if currentIndex >= len(houses):\n",
+        "        return 0\n",
+        "    else:\n",
+        "        stealFirstHouse = houses[currentIndex] + houseRobber(houses, currentIndex + 2)\n",
+        "        skipFirstHouse = houseRobber(houses, currentIndex+1)\n",
+        "        return max(stealFirstHouse, skipFirstHouse)\n",
+        "\n",
+        "houses = [6,7,1,30,8,2,4]\n",
+        "print(houseRobber(houses, 0))"
+      ]
+    }
+  ]
+}

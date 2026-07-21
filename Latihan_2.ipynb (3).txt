@@ -1,0 +1,60 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Af3u8fzTzRNX",
+        "outputId": "86aac37d-9abc-48fb-a334-3521bfcf8f87"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "6\n",
+            "12 45 7 89 21 56\n",
+            "Nilai maksimum = 89\n"
+          ]
+        }
+      ],
+      "source": [
+        "def max_divide(arr, left, right):\n",
+        "    if left == right:\n",
+        "        return arr[left]\n",
+        "\n",
+        "    mid = (left + right) // 2\n",
+        "\n",
+        "    left_max = max_divide(arr, left, mid)\n",
+        "    right_max = max_divide(arr, mid + 1, right)\n",
+        "\n",
+        "    return max(left_max, right_max)\n",
+        "\n",
+        "\n",
+        "n = int(input())\n",
+        "arr = list(map(int, input().split()))\n",
+        "\n",
+        "hasil = max_divide(arr, 0, n - 1)\n",
+        "\n",
+        "print(\"Nilai maksimum =\", hasil)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Af3u8fzTzRNX",
+        "outputId": "3041f6dc-069b-44c4-e03f-bec6dad750ed"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "5\n",
+            "Jumlah cara = 8\n"
+          ]
+        }
+      ],
+      "source": [
+        "n = int(input())\n",
+        "\n",
+        "dp = [0] * (n + 2)\n",
+        "\n",
+        "dp[0] = 1\n",
+        "dp[1] = 1\n",
+        "\n",
+        "for i in range(2, n + 1):\n",
+        "    dp[i] = dp[i - 1] + dp[i - 2]\n",
+        "\n",
+        "print(\"Jumlah cara =\", dp[n])"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 7,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MtPMblJosw1P",
+        "outputId": "79cb97cc-5729-4a7d-841a-c6ed4645db26"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "5\n"
+          ]
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © AppMillers. All rights reserved.\n",
+        "\n",
+        "# Longest Polindromic Subsequence in Python\n",
+        "\n",
+        "def findLPS(s, startIndex, endIndex):\n",
+        "    if startIndex > endIndex:\n",
+        "        return 0\n",
+        "    elif startIndex == endIndex:\n",
+        "        return 1\n",
+        "    elif s[startIndex] == s[endIndex]:\n",
+        "        return 2 + findLPS(s, startIndex+1, endIndex-1)\n",
+        "    else:\n",
+        "        op1 = findLPS(s, startIndex, endIndex-1)\n",
+        "        op2 = findLPS(s, startIndex+1, endIndex)\n",
+        "        return max(op1, op2)\n",
+        "\n",
+        "print(findLPS(\"ELRMENMET\", 0, 8))"
+      ]
+    }
+  ]
+}

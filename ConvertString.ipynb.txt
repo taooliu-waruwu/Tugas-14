@@ -1,0 +1,59 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 4,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MtPMblJosw1P",
+        "outputId": "0aa8e9c2-99ad-48e9-c3dd-7bbde03e8582"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "4\n"
+          ]
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © AppMillers. All rights reserved.\n",
+        "\n",
+        "# Convert One String to Another with minimum operation in Python\n",
+        "\n",
+        "def findMinOperation(s1, s2, index1, index2):\n",
+        "    if index1 == len(s1):\n",
+        "        return len(s2)-index2\n",
+        "    if index2 == len(s2):\n",
+        "        return len(s1)-index1\n",
+        "    if s1[index1] == s2[index2]:\n",
+        "        return findMinOperation(s1, s2, index1+1, index2+1)\n",
+        "    else:\n",
+        "        deleteOp = 1 + findMinOperation(s1, s2, index1, index2+1)\n",
+        "        insertOp = 1 + findMinOperation(s1, s2, index1+1, index2)\n",
+        "        replaceOp = 1 + findMinOperation(s1, s2, index1+1, index2+1)\n",
+        "        return min (deleteOp, insertOp, replaceOp)\n",
+        "\n",
+        "print(findMinOperation(\"table\", \"tbrltt\", 0, 0))"
+      ]
+    }
+  ]
+}

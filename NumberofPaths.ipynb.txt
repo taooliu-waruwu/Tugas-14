@@ -1,0 +1,70 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 10,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MtPMblJosw1P",
+        "outputId": "d668c412-0e2d-4288-8f6c-ffe50298d1eb"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "2\n"
+          ]
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © AppMillers. All rights reserved.\n",
+        "\n",
+        "# Number of paths to reach the last cell with given cost in 2D array\n",
+        "\n",
+        "def numberOfPaths(twoDArray, row, col, cost):\n",
+        "    if cost < 0:\n",
+        "        return 0\n",
+        "    elif row == 0 and col == 0:\n",
+        "        if twoDArray[0][0] - cost == 0:\n",
+        "            return 1\n",
+        "        else:\n",
+        "            return 0\n",
+        "    elif row == 0:\n",
+        "        return numberOfPaths(twoDArray, 0, col-1, cost - twoDArray[row][col] )\n",
+        "    elif col == 0:\n",
+        "        return numberOfPaths(twoDArray, row-1, 0, cost - twoDArray[row][col] )\n",
+        "    else:\n",
+        "        op1 = numberOfPaths(twoDArray, row -1, col, cost - twoDArray[row][col] )\n",
+        "        op2 = numberOfPaths(twoDArray, row, col-1, cost - twoDArray[row][col] )\n",
+        "        return op1 + op2\n",
+        "\n",
+        "\n",
+        "TwoDList = [[4,7,1,6],\n",
+        "           [5,7,3,9],\n",
+        "           [3,2,1,2],\n",
+        "           [7,1,6,3]\n",
+        "           ]\n",
+        "\n",
+        "print(numberOfPaths(TwoDList, 3,3, 25))"
+      ]
+    }
+  ]
+}

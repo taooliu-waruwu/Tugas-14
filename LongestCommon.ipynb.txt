@@ -1,0 +1,56 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 6,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MtPMblJosw1P",
+        "outputId": "0255e59a-e55f-49fa-9ccf-1b16b8835d45"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "5\n"
+          ]
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © AppMillers. All rights reserved.\n",
+        "\n",
+        "# Longest Common Subsequence in Python\n",
+        "\n",
+        "def findLCS(s1, s2, index1, index2):\n",
+        "    if index1 == len(s1) or index2 == len(s2):\n",
+        "        return 0\n",
+        "    if s1[index1] == s2[index2]:\n",
+        "        return 1 + findLCS(s1, s2, index1+1, index2+1)\n",
+        "    else:\n",
+        "        op1 = findLCS(s1,s2, index1, index2+1)\n",
+        "        op2 = findLCS(s1,s2, index1+1, index2)\n",
+        "        return max(op1, op2)\n",
+        "\n",
+        "print(findLCS(\"elephant\", \"eretpat\", 0, 0))"
+      ]
+    }
+  ]
+}
